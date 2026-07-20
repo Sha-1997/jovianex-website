@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance | JovianeX Technologies</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#1D4ED8',
+              sky: '#0ea5e9',
+              navy: '#0F172A',
+            },
+            navy: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              450: '#94A3B8',
+              550: '#64748B',
+              600: '#475569',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#030712',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2 {
+      font-family: 'Outfit', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-navy-800 dark:bg-navy-950 dark:text-navy-50 min-h-screen flex flex-col justify-center items-center px-6 py-24 transition-colors duration-300">
+
+  <!-- Ambient background glow -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 h-[300px] w-[300px] rounded-full bg-blue-400/5 dark:bg-brand-blue/5 blur-[80px]"></div>
+  </div>
+
+  <div class="max-w-md w-full text-center space-y-8">
+    <div class="flex justify-center">
+      <img src="public/images/logo.webp" alt="JovianeX" class="h-16 w-16 rounded-xl object-contain shadow-sm">
+    </div>
+    <div class="space-y-3">
+      <h1 class="text-3xl font-extrabold tracking-tight text-navy-900 dark:text-white sm:text-4xl">We'll Be Back Soon</h1>
+      <p class="text-sm text-navy-600 dark:text-navy-450 leading-relaxed">
+        The platform backplane is currently undergoing scheduled infrastructure upgrades. We expect to be online shortly.
+      </p>
+    </div>
+    <div class="border-t border-navy-200 dark:border-navy-800 pt-6 text-2xs text-navy-500">
+      For urgent enquiries, please contact <a href="mailto:info@jovianex.com" class="text-brand-blue dark:text-brand-sky hover:underline">info@jovianex.com</a>
+    </div>
+  </div>
+
+</body>
+</html>

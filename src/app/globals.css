@@ -1,0 +1,283 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-blue: #1d4ed8;
+  --color-brand-navy: #0f172a;
+  --color-brand-indigo: #4f46e5;
+  --color-brand-sky: #0ea5e9;
+
+  --color-navy-950: #030712;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-navy-700: #334155;
+  --color-navy-600: #475569;
+  --color-navy-500: #64748b;
+  --color-navy-400: #94a3b8;
+  --color-navy-300: #cbd5e1;
+  --color-navy-200: #e2e8f0;
+  --color-navy-100: #f1f5f9;
+  --color-navy-50: #f8fafc;
+  
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+:root.dark {
+  --background: #030712;
+  --foreground: #f8fafc;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+/* Glassmorphism custom utilities */
+.glass-nav {
+  backdrop-filter: blur(16px);
+  background-color: rgba(248, 250, 252, 0.8);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.dark .glass-nav {
+  background-color: rgba(3, 7, 18, 0.8);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+}
+
+.glass-card {
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass-card {
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(30, 41, 59, 0.5);
+}
+
+.glass-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-card-hover:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+  border-color: rgba(59, 130, 246, 0.4);
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+/* Custom premium scroll reveals */
+.reveal-text {
+  background: linear-gradient(135deg, #0f172a 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .reveal-text {
+  background: linear-gradient(135deg, #f8fafc 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.reveal-text-orange {
+  background: linear-gradient(135deg, #b4c5ff 0%, #ffb690 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .reveal-text-orange {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffb690 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.b-l-n {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* ==========================================
+   ENTERPRISE UI DESIGN SYSTEM STANDARDIZATION
+   ========================================== */
+
+/* Standard Card System */
+.card-standard {
+  @apply rounded-2xl p-6 border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900 transition-all duration-300 ease-in-out shadow-sm;
+}
+
+.card-standard:hover {
+  @apply -translate-y-1 shadow-md border-brand-blue/30 dark:border-brand-sky/30;
+}
+
+/* Standard Glass Card System */
+.glass-card-standard {
+  @apply rounded-2xl p-6 border border-navy-200 dark:border-navy-800/50 bg-white/70 dark:bg-navy-900/60 backdrop-blur-md transition-all duration-300 ease-in-out shadow-sm;
+}
+
+.glass-card-standard:hover {
+  @apply -translate-y-1 shadow-md border-brand-blue/30 dark:border-brand-sky/30;
+}
+
+/* Standard Button System */
+.btn-primary-standard {
+  @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-brand-blue via-blue-500 to-orange-500 font-semibold text-white transition-all duration-300 ease-in-out cursor-pointer hover:brightness-110 hover:shadow-lg hover:shadow-brand-blue/15 hover:-translate-y-[1px] active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-brand-blue/30;
+}
+
+.btn-secondary-standard {
+  @apply inline-flex items-center justify-center rounded-xl border border-brand-blue/30 dark:border-brand-sky/30 bg-white dark:bg-transparent font-semibold text-brand-blue dark:text-brand-sky transition-all duration-300 ease-in-out cursor-pointer hover:bg-navy-50 dark:hover:bg-navy-900/50 hover:border-brand-blue dark:hover:border-brand-sky hover:-translate-y-[1px] active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-brand-blue/20;
+}
+
+.btn-text-standard {
+  @apply inline-flex items-center text-xs font-semibold text-navy-700 dark:text-navy-300 hover:text-brand-blue dark:hover:text-brand-sky transition-colors duration-200 cursor-pointer focus:outline-none focus:underline;
+}
+
+/* Button Size System */
+.btn-lg {
+  @apply px-6 py-3.5 text-sm;
+}
+
+.btn-md {
+  @apply px-4 py-2.5 text-sm;
+}
+
+.btn-sm {
+  @apply px-3 py-1.5 text-xs;
+}
+
+/* Standard Form Input */
+.form-input-standard {
+  @apply w-full rounded-xl border border-navy-200 dark:border-navy-800 bg-navy-50/50 dark:bg-navy-900/50 px-4 py-2.5 text-sm text-navy-900 dark:text-white placeholder:text-navy-500 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:focus:ring-brand-sky/20 focus:border-brand-blue dark:focus:border-brand-sky transition-all duration-300;
+}
+
+/* Standard Section Layout */
+.section-standard {
+  @apply py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50;
+}
+
+.footer-social-icon {
+  @apply w-9 h-9 rounded-lg border border-slate-700/50 flex items-center justify-center transition-all duration-300;
+}
+
+.footer-social-icon:hover {
+  @apply border-slate-500 bg-slate-800/60 scale-110;
+}
+
+
+/* Hero section entrance animation */
+.animate-hero {
+  animation: heroFade 0.6s ease-out;
+}
+
+
+/* Fade in and slide up animation */
+@keyframes heroFade {
+
+  /* Initial state */
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+
+  /* Final visible state */
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ==========================================
+   ENTERPRISE TYPOGRAPHY SYSTEM
+   ========================================== */
+h1,
+.h1-style {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h2,
+.h2-style {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h3,
+.h3-style {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+h4,
+.h4-style {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+}
+
+p,
+.body-style {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

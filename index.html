@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';">
+  <title>JovianeX Technologies | AI-First Enterprise Digital Ecosystem</title>
+  <meta name="description" content="Based in the UAE, JovianeX Technologies is an early-stage software company building intelligent digital platforms, AI delivery, jobs matching, travel assistance, logistics engines, and customized enterprise AI solutions.">
+  <meta name="keywords" content="JovianeX Technologies, UAE AI Company, Dubai Technology Startup, Enterprise Solutions, AI Product Roadmap, Digital Ecosystems, AI delivery, AI Jobs, AI Logistics">
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+  <link rel="apple-touch-icon" href="public/favicon.svg">
+  <!-- Structured Data (Schema.org Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "JovianeX Technologies",
+    "url": "https://jovianex.com",
+    "logo": "https://jovianex.com/images/logo.webp",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+971-50-306-2031",
+      "contactType": "customer service",
+      "areaServed": "AE",
+      "availableLanguage": ["en", "ar"]
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- AlpineJS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#1D4ED8',
+              sky: '#0ea5e9',
+              navy: '#0F172A',
+            },
+            navy: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              450: '#94A3B8',
+              600: '#475569',
+              700: '#334155',
+              800: '#1E293B',
+              850: '#0F172A',
+              900: '#0B0F19',
+              950: '#030712',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      background-color: rgba(248, 250, 252, 0.8);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+    }
+    .dark .glass-nav {
+      background-color: rgba(3, 7, 18, 0.8);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .dark .glass-card {
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(30, 41, 59, 0.5);
+    }
+    .reveal-text {
+      background: linear-gradient(135deg, #0F172A 0%, #3B82F6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark .reveal-text {
+      background: linear-gradient(135deg, #F8FAFC 0%, #60A5FA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Enterprise UI Design System Standardization */
+    .card-standard {
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    }
+    .dark .card-standard {
+      border-color: #1E293B;
+      background-color: #0F172A;
+    }
+    .card-standard:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .dark .card-standard:hover {
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+
+    .glass-card-standard {
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    }
+    .dark .glass-card-standard {
+      border-color: rgba(30, 41, 59, 0.5);
+      background-color: rgba(15, 23, 42, 0.6);
+    }
+    .glass-card-standard:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .dark .glass-card-standard:hover {
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary-standard {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 50%, #FF5722 100%);
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary-standard:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 10px 20px -3px rgba(59, 130, 246, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-standard {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+      background-color: #FFFFFF;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1D4ED8;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .dark .btn-secondary-standard {
+      border-color: rgba(96, 165, 250, 0.3);
+      background-color: transparent;
+      color: #60A5FA;
+    }
+    .btn-secondary-standard:hover {
+      background-color: #F8FAFC;
+      border-color: #1D4ED8;
+    }
+    .dark .btn-secondary-standard:hover {
+      background-color: rgba(15, 23, 42, 0.5);
+      border-color: #60A5FA;
+    }
+
+    .btn-text-standard {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      transition: color 0.2s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .dark .btn-text-standard {
+      color: #94A3B8;
+    }
+    .btn-text-standard:hover {
+      color: #1D4ED8;
+    }
+    .dark .btn-text-standard:hover {
+      color: #60A5FA;
+    }
+
+    /* Button sizes */
+    .btn-lg {
+      padding: 0.875rem 1.5rem;
+      font-size: 0.875rem;
+    }
+    .btn-md {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+    }
+    .btn-sm {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      border-radius: 0.5rem;
+    }
+
+    .form-input-standard {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid #E2E8F0;
+      background-color: rgba(241, 245, 249, 0.5);
+      padding: 0.625rem 1rem;
+      font-size: 0.875rem;
+      color: #0F172A;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    .dark .form-input-standard {
+      border-color: #1E293B;
+      background-color: rgba(15, 23, 42, 0.5);
+      color: #FFFFFF;
+    }
+    .form-input-standard:focus {
+      border-color: #1D4ED8;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    .dark .form-input-standard:focus {
+      border-color: #60A5FA;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+    }
+
+    .section-standard {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      border-top: 1px solid #F1F5F9;
+    }
+    .dark .section-standard {
+      border-top-color: rgba(30, 41, 59, 0.5);
+    }
+
+    /* Enterprise Typography System */
+    h1, .h1-style {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    h2, .h2-style {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h3, .h3-style {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    h4, .h4-style {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      line-height: 1.3;
+    }
+    p, .body-style {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Accessibility: Respect prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body x-data="{ 
+  loading: true,
+  darkMode: true,
+  mobileMenu: false,
+  activeTab: 'home',
+  activeSection: 'home',
+  activeMilestone: 3,
+  contactSubmitted: false,
+  partnerSubmitted: false,
+  legalModal: null,
+  contactForm: { fullName: '', companyName: '', email: '', phone: '', inquiryType: '', message: '' },
+  contactErrors: { fullName: '', email: '', phone: '', inquiryType: '', message: '' },
+  validateContact() {
+    this.contactErrors = { fullName: '', email: '', phone: '', inquiryType: '', message: '' };
+    let hasError = false;
+    if (!this.contactForm.fullName.trim()) {
+      this.contactErrors.fullName = 'Please enter your full name.';
+      hasError = true;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!this.contactForm.email.trim() || !emailRegex.test(this.contactForm.email)) {
+      this.contactErrors.email = 'Please enter a valid email address.';
+      hasError = true;
+    }
+    if (!this.contactForm.phone.trim()) {
+      this.contactErrors.phone = 'Mobile number is required.';
+      hasError = true;
+    }
+    if (!this.contactForm.inquiryType) {
+      this.contactErrors.inquiryType = 'Please select an enquiry subject.';
+      hasError = true;
+    }
+    if (!this.contactForm.message.trim()) {
+      this.contactErrors.message = 'This field cannot be empty.';
+      hasError = true;
+    } else if (this.contactForm.message.trim().length < 10) {
+      this.contactErrors.message = 'Message must be at least 10 characters.';
+      hasError = true;
+    }
+    if (!hasError) {
+      this.contactSubmitted = true;
+    }
+  },
+  partnerForm: { company: '', email: '', details: '' }
+}"
+x-init="
+  setTimeout(() => { loading = false; }, 850);
+  const sections = ['home', 'about', 'ecosystem', 'solutions', 'careers', 'contact'];
+  const observerOptions = {
+    root: null,
+    rootMargin: '-40% 0px -50% 0px',
+    threshold: 0
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        activeSection = entry.target.id;
+      }
+    });
+  }, observerOptions);
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < 100) {
+      activeSection = 'home';
+    }
+  });
+"
+:class="darkMode ? 'dark bg-navy-950 text-navy-50' : 'bg-slate-50 text-navy-800'">
+
+  <!-- Branded Preloader Overlay -->
+  <div x-show="loading" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-50 dark:bg-navy-950 transition-colors duration-300">
+    <div class="flex flex-col items-center space-y-4">
+      <img src="public/images/logo.webp" alt="JovianeX Logo" class="h-16 w-16 rounded-xl object-contain shadow-md animate-pulse">
+      <div class="h-0.5 w-16 bg-navy-200 dark:bg-navy-800 rounded-full overflow-hidden">
+        <div class="h-full bg-brand-blue rounded-full animate-pulse" style="width: 40%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Background Glow -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors duration-300">
+    <div class="absolute top-0 left-1/4 h-125 w-125 rounded-full bg-blue-400/10 dark:bg-brand-blue/10 blur-[100px]"></div>
+    <div class="absolute top-150 right-1/4 h-125 w-125 rounded-full bg-indigo-400/10 dark:bg-brand-indigo/10 blur-[120px]"></div>
+    <div class="absolute inset-0 bg-cover bg-center opacity-[0.03] dark:opacity-[0.07] mix-blend-overlay" style="background-image: url('public/images/hero_mesh.webp');"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-50 w-full glass-nav transition-colors duration-300">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+        <!-- Logo -->
+        <div class="flex lg:flex-1">
+          <a href="#" @click.prevent="activeTab = 'home'; $nextTick(() => { document.getElementById('home').scrollIntoView({ behavior: 'smooth' }) })" class="flex items-center space-x-3 group select-none">
+            <!-- Brand Symbol -->
+            <img src="public/images/logo.webp" alt="JovianeX Technologies" class="h-8.5 w-8.5 md:h-10 md:w-10 lg:h-11 lg:w-11 shrink-0 rounded-lg object-contain transition-all duration-300 transform group-hover:scale-103 group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.25)]">
+            <span class="font-sans text-lg md:text-xl font-bold tracking-tight text-navy-900 dark:text-white transition-colors duration-300">
+              JovianeX<span class="text-transparent bg-clip-text bg-linear-to-r from-brand-blue via-blue-500 to-orange-500 font-light ml-1 group-hover:brightness-110 transition-all duration-300">Technologies</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex lg:gap-x-8">
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('home').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'home' ? 'text-brand-blue dark:text-brand-sky' : 'text-navy-800 dark:text-navy-200 hover:text-brand-blue dark:hover:text-brand-sky'" class="text-sm font-semibold transition-colors cursor-pointer">Home</button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('about').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'about' ? 'text-brand-blue dark:text-brand-sky' : 'text-navy-800 dark:text-navy-200 hover:text-brand-blue dark:hover:text-brand-sky'" class="text-sm font-semibold transition-colors cursor-pointer">About</button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('ecosystem').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'ecosystem' ? 'text-brand-blue dark:text-brand-sky' : 'text-navy-800 dark:text-navy-200 hover:text-brand-blue dark:hover:text-brand-sky'" class="text-sm font-semibold transition-colors cursor-pointer">Ecosystem</button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('solutions').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'solutions' ? 'text-brand-blue dark:text-brand-sky' : 'text-navy-800 dark:text-navy-200 hover:text-brand-blue dark:hover:text-brand-sky'" class="text-sm font-semibold transition-colors cursor-pointer">Solutions</button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('careers').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'careers' ? 'text-brand-blue dark:text-brand-sky' : 'text-navy-800 dark:text-navy-200 hover:text-brand-blue dark:hover:text-brand-sky'" class="text-sm font-semibold transition-colors cursor-pointer">Careers</button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'contact' ? 'text-brand-blue dark:text-brand-sky' : 'text-navy-800 dark:text-navy-200 hover:text-brand-blue dark:hover:text-brand-sky'" class="text-sm font-semibold transition-colors cursor-pointer">Contact</button>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-x-6">
+          <button @click="darkMode = !darkMode" class="rounded-full p-2 text-navy-500 hover:bg-navy-100 dark:hover:bg-navy-800 dark:text-navy-400 transition-all cursor-pointer">
+            <svg x-show="darkMode" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07l.707-.707m0-12.728l.707.707m1.414 14.14l-.707.707"/></svg>
+            <svg x-show="!darkMode" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) })" class="inline-flex items-center justify-center rounded-xl bg-brand-blue px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 hover:shadow-lg transition-all cursor-pointer">
+            Business Enquiry
+          </button>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="flex lg:hidden items-center gap-x-4">
+          <button @click="darkMode = !darkMode" class="rounded-full p-2 text-navy-500 dark:text-navy-400">
+            <svg x-show="darkMode" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07l.707-.707m0-12.728l.707.707m1.414 14.14l-.707.707"/></svg>
+            <svg x-show="!darkMode" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <button @click="mobileMenu = !mobileMenu" class="rounded-lg p-2 text-navy-800 dark:text-navy-200">
+            <svg x-show="!mobileMenu" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg x-show="mobileMenu" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div x-show="mobileMenu" class="fixed inset-x-0 top-20 bottom-0 z-40 w-full bg-white dark:bg-navy-950 px-6 py-6 overflow-y-auto lg:hidden" style="display: none;">
+    <div class="space-y-6">
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('home').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'home' ? 'text-brand-blue dark:text-brand-sky font-bold' : 'text-navy-800 dark:text-navy-200'" class="block w-full text-left py-2 font-semibold text-lg border-b border-navy-100 dark:border-navy-900 transition-colors">Home</button>
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('about').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'about' ? 'text-brand-blue dark:text-brand-sky font-bold' : 'text-navy-800 dark:text-navy-200'" class="block w-full text-left py-2 font-semibold text-lg border-b border-navy-100 dark:border-navy-900 transition-colors">About</button>
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('ecosystem').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'ecosystem' ? 'text-brand-blue dark:text-brand-sky font-bold' : 'text-navy-800 dark:text-navy-200'" class="block w-full text-left py-2 font-semibold text-lg border-b border-navy-100 dark:border-navy-900 transition-colors">Ecosystem</button>
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('solutions').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'solutions' ? 'text-brand-blue dark:text-brand-sky font-bold' : 'text-navy-800 dark:text-navy-200'" class="block w-full text-left py-2 font-semibold text-lg border-b border-navy-100 dark:border-navy-900 transition-colors">Solutions</button>
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('careers').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'careers' ? 'text-brand-blue dark:text-brand-sky font-bold' : 'text-navy-800 dark:text-navy-200'" class="block w-full text-left py-2 font-semibold text-lg border-b border-navy-100 dark:border-navy-900 transition-colors">Careers</button>
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) })" :class="activeTab === 'home' && activeSection === 'contact' ? 'text-brand-blue dark:text-brand-sky font-bold' : 'text-navy-800 dark:text-navy-200'" class="block w-full text-left py-2 font-semibold text-lg border-b border-navy-100 dark:border-navy-900 transition-colors">Contact</button>
+      <button @click="activeTab = 'home'; mobileMenu = false; $nextTick(() => { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) })" class="block w-full text-left py-2 font-semibold text-lg text-brand-blue">Business Enquiry</button>
+    </div>
+  </div>
+
+  <main class="grow">
+    
+    <!-- ==================== 1. HOME TAB (14-Step Hierarchy) ==================== -->
+    <div x-show="activeTab === 'home'">
+      
+      <!-- Step 1: Hero Section -->
+      <section id="home" class="relative px-6 py-20 lg:py-32 lg:px-8 max-w-7xl mx-auto text-center scroll-mt-20">
+        <span class="inline-flex items-center gap-x-2 rounded-full px-3.5 py-1 text-xs font-semibold leading-6 text-brand-blue dark:text-brand-sky bg-brand-blue/5 border border-brand-blue/10 mb-8 dark:bg-brand-sky/5 dark:border-brand-sky/10">
+          Sovereign AI &bull; Engineered in the UAE
+        </span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-sans font-bold tracking-tight text-navy-900 dark:text-white mb-8">
+          Pioneering Next-Generation <span class="reveal-text">AI Ecosystems</span>
+        </h1>
+        <p class="text-base sm:text-lg lg:text-xl text-navy-600 dark:text-navy-400 leading-relaxed max-w-3xl mx-auto mb-12">
+          Based in the UAE, JovianeX Technologies is an early-stage software company building intelligent digital platforms to simplify consumer logistics, smart recruitment, and secure enterprise automation.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button @click="activeTab = 'membership'" class="inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-700 hover:shadow-lg transition-all w-full sm:w-auto cursor-pointer">
+            Become a Founding Member
+          </button>
+          <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) })" class="inline-flex items-center justify-center rounded-xl bg-white dark:bg-navy-900 px-6 py-3.5 text-sm font-semibold text-navy-900 dark:text-white border border-navy-200 dark:border-navy-800 hover:bg-navy-50 dark:hover:bg-navy-800 transition-all w-full sm:w-auto cursor-pointer">
+            Business Enquiry
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: About JovianeX Technologies (with count-up stats) -->
+      <section id="about" class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50 scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">About JovianeX Technologies</span>
+            <h2 class="text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Building Intelligent Digital Ecosystems</h2>
+            <p class="text-sm sm:text-base text-navy-600 dark:text-navy-400 leading-relaxed">
+              Based in the United Arab Emirates, JovianeX Technologies is an early-stage artificial intelligence company. We specialize in developing unified backend backplanes that connect core transactional data, logistics, and scheduling workloads into a single, cohesive digital mesh.
+            </p>
+            <p class="text-sm sm:text-base text-navy-600 dark:text-navy-400 leading-relaxed">
+              By standardizing database protocols and platform layers, we enable organizations to streamline their cloud operations while ensuring data isolation and regional residency compliance.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800 bg-navy-50/20 dark:bg-navy-900/10">
+              <div class="grid grid-cols-2 gap-8 text-center">
+                <!-- Stat 1 -->
+                <div x-data="{ count: 0, target: 99.99, decimals: 2, duration: 1500, init() {
+                  let start = null;
+                  const step = (ts) => {
+                    if(!start) start = ts;
+                    let progress = Math.min((ts - start) / this.duration, 1);
+                    this.count = progress * this.target;
+                    if(progress < 1) window.requestAnimationFrame(step);
+                  };
+                  window.requestAnimationFrame(step);
+                }}" class="space-y-1">
+                  <div class="text-2xl sm:text-3xl font-bold text-brand-blue dark:text-brand-sky font-mono" x-text="count.toFixed(decimals) + '%'">0.00%</div>
+                  <div class="text-2xs text-navy-500 font-semibold leading-tight uppercase tracking-wider">Enterprise SLA Uptime</div>
+                </div>
+                <!-- Stat 2 -->
+                <div x-data="{ count: 0, target: 7, decimals: 0, duration: 1500, init() {
+                  let start = null;
+                  const step = (ts) => {
+                    if(!start) start = ts;
+                    let progress = Math.min((ts - start) / this.duration, 1);
+                    this.count = progress * this.target;
+                    if(progress < 1) window.requestAnimationFrame(step);
+                  };
+                  window.requestAnimationFrame(step);
+                }}" class="space-y-1">
+                  <div class="text-2xl sm:text-3xl font-bold text-brand-blue dark:text-brand-sky font-mono" x-text="count.toFixed(decimals) + '+'">0+</div>
+                  <div class="text-2xs text-navy-500 font-semibold leading-tight uppercase tracking-wider">Intelligent Platforms</div>
+                </div>
+                <!-- Stat 3 -->
+                <div x-data="{ count: 0, target: 50, decimals: 0, duration: 1500, init() {
+                  let start = null;
+                  const step = (ts) => {
+                    if(!start) start = ts;
+                    let progress = Math.min((ts - start) / this.duration, 1);
+                    this.count = progress * this.target;
+                    if(progress < 1) window.requestAnimationFrame(step);
+                  };
+                  window.requestAnimationFrame(step);
+                }}" class="space-y-1">
+                  <div class="text-2xl sm:text-3xl font-bold text-brand-blue dark:text-brand-sky font-mono" x-text="count.toFixed(decimals) + 'M+'">0M+</div>
+                  <div class="text-2xs text-navy-500 font-semibold leading-tight uppercase tracking-wider">Global Connected Users</div>
+                </div>
+                <!-- Stat 4 -->
+                <div x-data="{ count: 0, target: 42, decimals: 0, duration: 1500, init() {
+                  let start = null;
+                  const step = (ts) => {
+                    if(!start) start = ts;
+                    let progress = Math.min((ts - start) / this.duration, 1);
+                    this.count = progress * this.target;
+                    if(progress < 1) window.requestAnimationFrame(step);
+                  };
+                  window.requestAnimationFrame(step);
+                }}" class="space-y-1">
+                  <div class="text-2xl sm:text-3xl font-bold text-brand-blue dark:text-brand-sky font-mono" x-text="'$' + count.toFixed(decimals) + 'B+'">$0B+</div>
+                  <div class="text-2xs text-navy-500 font-semibold leading-tight uppercase tracking-wider">Ecosystem Transaction Volume</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Corporate Highlights (8 cards) -->
+      <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Key Indicators</span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Corporate Highlights</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">UAE Registered Tech Company</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Headquartered globally in the UAE, complying with Middle East and international corporate regulatory frameworks.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">AI-First Digital Ecosystem</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Every ecosystem module runs on a shared, unified cognitive backplane rather than patched legacy software.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Enterprise Software Solutions</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">High-performance backend systems built in Go and Rust to handle large-scale financial and logistic transaction pools.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Cloud-Native Architecture</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Resilient serverless clusters deployed dynamically across hybrid and edge cloud topologies to limit single-point dependency.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Enterprise Security Standards</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Engineered to exceed SOC2 Type II, ISO 27001, and HIPAA compliance data storage standards.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Scalable AI Platforms</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Adaptable transformer frameworks fine-tuned locally for optimal inference speed and vector matching operations.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Multi-Platform Digital Ecosystem</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Integrates logistics telemetry, recruitment indices, CRM records, and food delivery systems onto a single database mesh.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1.5 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Future-Ready Technology</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Heavy investments in fundamental AI R&D to ensure seamless transitions into upcoming container configurations.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4 & 5: Vision & Mission -->
+      <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="glass-card rounded-3xl p-8 sm:p-10 border border-navy-200 dark:border-navy-800 bg-linear-to-br from-white/80 to-navy-50/50 dark:from-navy-900/80 dark:to-navy-950/50">
+            <h3 class="text-2xl font-bold text-navy-900 dark:text-white mb-4">Corporate Vision</h3>
+            <p class="text-sm sm:text-base text-navy-700 dark:text-navy-300 leading-relaxed font-medium">
+              To become one of the world's most trusted AI-powered technology companies, building intelligent digital ecosystems that transform the way people live, work, and do business.
+            </p>
+          </div>
+          <div class="glass-card rounded-3xl p-8 sm:p-10 border border-navy-200 dark:border-navy-800 bg-linear-to-br from-white/80 to-navy-50/50 dark:from-navy-900/80 dark:to-navy-950/50">
+            <h3 class="text-2xl font-bold text-navy-900 dark:text-white mb-4">Corporate Mission</h3>
+            <p class="text-sm sm:text-base text-navy-700 dark:text-navy-300 leading-relaxed font-medium">
+              To develop innovative, secure, and scalable AI-powered platforms that empower individuals, businesses, and enterprises through world-class technology, automation, and exceptional digital experiences.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 6: Core Values (8 cards) -->
+      <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Corporate Principles</span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Our Core Values</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Innovation</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Continuously reinventing computational frameworks to discover 10x efficiencies.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Integrity</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Operating with absolute clarity, ensuring tenant isolation and data sovereignty.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Customer Success</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Aligning dedicated solutions teams to support partners in reaching growth goals.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Excellence</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Setting the global standard for SLA reliability, latency, and compliance.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Security</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Zero-trust network access models where every endpoint is cryptographically verified.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Collaboration</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Fostering partnerships that grow together, scaling mesh database utility across sectors.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Accountability</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Ensuring AI actions are audited by neutral committees to limit bias.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-855 rounded-2xl p-6 hover:-translate-y-1 transition-all">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Continuous Improvement</h3>
+            <p class="text-2xs sm:text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Ongoing cycles of performance updates, refactoring legacy bottlenecks for optimal margins.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 7: Our Ecosystem -->
+      <section id="ecosystem" class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50 scroll-mt-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div class="max-w-xl">
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Intelligent Platforms</span>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">The JovianeX Digital Ecosystem</h2>
+          </div>
+          <button @click="activeTab = 'ecosystem'" class="mt-4 md:mt-0 text-sm font-semibold text-brand-blue dark:text-brand-sky hover:underline flex items-center gap-1">
+            Compare all platforms &rarr;
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="group relative rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">AI delivery</h3>
+              <p class="text-xs text-navy-550 mt-2 leading-relaxed">Under development: Predictive dispatch algorithms designed to optimize prep-telemetry and courier transit routes.</p>
+            </div>
+            <button @click="activeTab = 'ecosystem'" class="mt-4 text-left inline-flex items-center text-xs font-semibold text-brand-blue cursor-pointer">Learn more &rarr;</button>
+          </div>
+          <div class="group relative rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">AI Jobs</h3>
+              <p class="text-xs text-navy-550 mt-2 leading-relaxed">Under development: Intelligent matching models designed to simplify technical sourcing and project resource mapping.</p>
+            </div>
+            <button @click="activeTab = 'ecosystem'" class="mt-4 text-left inline-flex items-center text-xs font-semibold text-brand-blue cursor-pointer">Learn more &rarr;</button>
+          </div>
+          <div class="group relative rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">AI Travel</h3>
+              <p class="text-xs text-navy-550 mt-2 leading-relaxed">Strategic growth phase: Smart itinerary planners intended to reschedule flight connections automatically during disruptions.</p>
+            </div>
+            <button @click="activeTab = 'ecosystem'" class="mt-4 text-left inline-flex items-center text-xs font-semibold text-brand-blue cursor-pointer">Learn more &rarr;</button>
+          </div>
+          <div class="group relative rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">AI Logistics</h3>
+              <p class="text-xs text-navy-550 mt-2 leading-relaxed">Strategic growth phase: Cargo space estimators and route telemetry grids aiming to streamline industrial freight runs.</p>
+            </div>
+            <button @click="activeTab = 'ecosystem'" class="mt-4 text-left inline-flex items-center text-xs font-semibold text-brand-blue cursor-pointer">Learn more &rarr;</button>
+          </div>
+          <div class="group relative rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">AI CRM</h3>
+              <p class="text-xs text-navy-550 mt-2 leading-relaxed">Under development: Conversational support systems built to answer customer queries with integrated client data logs.</p>
+            </div>
+            <button @click="activeTab = 'ecosystem'" class="mt-4 text-left inline-flex items-center text-xs font-semibold text-brand-blue cursor-pointer">Learn more &rarr;</button>
+          </div>
+          <div class="group relative rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">Enterprise AI Solutions</h3>
+              <p class="text-xs text-navy-550 mt-2 leading-relaxed">Under development: Private model clusters designed to run natural language searches strictly inside client VPC parameters.</p>
+            </div>
+            <button @click="activeTab = 'ecosystem'" class="mt-4 text-left inline-flex items-center text-xs font-semibold text-brand-blue cursor-pointer">Learn more &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 8: Enterprise Solutions -->
+      <section id="solutions" class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50 scroll-mt-20">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Professional Services</span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Enterprise Solutions</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">AI Development</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Fine-tuning localized language models and deploying semantic vector search indices.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Enterprise Software Development</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Building resilient backend infrastructures written in Go, Rust, or Java.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Mobile Applications</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Designing responsive iOS and Android app experiences with real-time push telemetry.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Web Applications</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Developing secure, high-scale React web client portals and SaaS interfaces.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Cloud Solutions</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Securing private edge cluster topologies with database replication rules.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Digital Transformation</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Refactoring legacy processes into modern digital systems to increase margins.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Automation</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Consolidating fragmented manual tasks into automated, rule-based workflows.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-navy-200 dark:border-navy-800 hover:-translate-y-1 transition-transform">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Custom Business Solutions</h3>
+            <p class="text-2xs text-navy-600 dark:text-navy-450 leading-relaxed">Tailining bespoke software architectures designed around specific corporate operations.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 9: Industries We Serve -->
+      <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Market Verticals</span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Industries We Serve</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="group flex items-center gap-4 rounded-xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 p-4">
+            <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">Restaurants & Hospitality</span>
+          </div>
+          <div class="group flex items-center gap-4 rounded-xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 p-4">
+            <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">Retail & Supply Chain</span>
+          </div>
+          <div class="group flex items-center gap-4 rounded-xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 p-4">
+            <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">Healthcare & Life Sciences</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 10: Technology Stack -->
+      <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Technical Framework</span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Technology Stack</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">AI & Machine Learning</h3>
+            <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Proprietary transformers and localized deep learning loops.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">Cloud & Edge Infrastructure</h3>
+            <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">Sovereign cloud nodes deployed on green-energy networks.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">Zero-Trust Cybersecurity</h3>
+            <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">SOC2 Type II and ISO 27001 compliance standards.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 11: Why Choose JovianeX -->
+      <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Value Propositions</span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Why Choose JovianeX</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">AI-First Development</h3>
+            <p class="text-2xs text-navy-650 dark:text-navy-450 leading-relaxed">Building digital ecosystems where agentic intelligence is designed natively into database routines from day one.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Enterprise Security</h3>
+            <p class="text-2xs text-navy-650 dark:text-navy-450 leading-relaxed">Implementing strict tenant isolation, local regional data residency, and token-level access controls.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Scalable Architecture</h3>
+            <p class="text-2xs text-navy-650 dark:text-navy-450 leading-relaxed">Using microservices and edge databases to support gradual scaling as transactional loads expand.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Customer-Centric Innovation</h3>
+            <p class="text-2xs text-navy-650 dark:text-navy-450 leading-relaxed">Prototyping core features in close feedback loops with our early pilot partners.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Modern Technology Stack</h3>
+            <p class="text-2xs text-navy-650 dark:text-navy-450 leading-relaxed">Leveraging robust systems languages like Go and Rust to guarantee predictable memory safety and execution.</p>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Long-Term Product Vision</h3>
+            <p class="text-2xs text-navy-650 dark:text-navy-450 leading-relaxed">Aiming to establish sovereign technology nodes that power interconnected digital regional services.</p>
+          </div>
+        </div>
+
+        <!-- FAQs Accordion -->
+        <div class="max-w-3xl mx-auto space-y-4">
+          <h3 class="text-lg font-bold text-center text-navy-900 dark:text-white mb-6">Ecosystem Integration FAQ</h3>
+          <div class="glass-card rounded-xl border border-navy-200 dark:border-navy-800 overflow-hidden bg-white/50 dark:bg-navy-900/40">
+            <button @click="activeFaq = activeFaq === 10 ? null : 10" class="w-full text-left px-5 py-4 flex items-center justify-between text-navy-900 dark:text-white font-bold text-xs sm:text-sm cursor-pointer">
+              <span>How does JovianeX guarantee data isolation across platforms?</span>
+              <span class="font-mono text-base" x-text="activeFaq === 10 ? '-' : '+'"></span>
+            </button>
+            <div x-show="activeFaq === 10" class="px-5 pb-4 text-2xs sm:text-xs text-navy-600 dark:text-navy-400 border-t border-navy-150/40 pt-3" style="display: none;">
+              Every enterprise client is provisioned inside an isolated VPC tenant container. Shared core APIs route transactional tokens using cryptographic encryption.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 12: Careers -->
+      <section id="careers" class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50 scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-8 space-y-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Careers & Opportunities</span>
+            <h2 class="text-3xl font-bold tracking-tight text-navy-900 dark:text-white sm:text-4xl">Build Next-Generation Digital Ecosystems</h2>
+            <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
+              JovianeX Technologies is currently building its core engineering and product teams. We welcome talented, driven professionals who are passionate about innovation, technology, and long-term career growth. We support modern collaboration through flexible remote opportunities.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex justify-end">
+            <button @click="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors cursor-pointer">Explore Open Roles</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 13: Contact Section -->
+      <section id="contact" class="py-24 max-w-7xl mx-auto px-6 lg:px-8 border-t border-navy-100 dark:border-navy-900/50 scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Contact Form Column -->
+          <div class="lg:col-span-7">
+            <div class="glass-card rounded-3xl p-8 border border-navy-200 dark:border-navy-800 bg-white/50 dark:bg-navy-900/40">
+              <template x-if="contactSubmitted">
+                <div class="text-center py-12 space-y-4">
+                  <div class="mx-auto h-10 w-10 rounded-full bg-brand-blue/10 dark:bg-brand-sky/10 flex items-center justify-center">
+                    <svg class="h-5 w-5 text-brand-blue dark:text-brand-sky" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                  <h3 class="text-base font-bold text-navy-900 dark:text-white">Corporate Enquiry Logged</h3>
+                  <p class="text-xs text-navy-550 leading-relaxed">
+                    Thank you. Your enquiry has been received successfully. Our team will contact you shortly.
+                  </p>
+                </div>
+              </template>
+              <form x-show="!contactSubmitted" @submit.prevent="validateContact()" class="space-y-4" novalidate>
+                <h3 class="text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2">
+                  <svg class="h-5 w-5 text-brand-blue dark:text-brand-sky" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  Connect Operations
+                </h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1">
+                    <label class="text-2xs font-bold text-navy-500 uppercase">Full Name *</label>
+                    <input type="text" x-model="contactForm.fullName" placeholder="John Doe" class="form-input-standard" :class="contactErrors.fullName ? 'border-red-500 focus:border-red-500' : ''" />
+                    <p x-show="contactErrors.fullName" class="text-3xs text-red-500 font-semibold mt-1" x-text="contactErrors.fullName" style="display: none;"></p>
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-2xs font-bold text-navy-500 uppercase">Company Name (Optional)</label>
+                    <input type="text" x-model="contactForm.companyName" placeholder="e.g. Acme Corp" class="form-input-standard" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1">
+                    <label class="text-2xs font-bold text-navy-550 uppercase">Business Email *</label>
+                    <input type="email" x-model="contactForm.email" placeholder="john@company.com" class="form-input-standard" :class="contactErrors.email ? 'border-red-500 focus:border-red-500' : ''" />
+                    <p x-show="contactErrors.email" class="text-3xs text-red-500 font-semibold mt-1" x-text="contactErrors.email" style="display: none;"></p>
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-2xs font-bold text-navy-550 uppercase">Mobile Number *</label>
+                    <input type="tel" x-model="contactForm.phone" placeholder="+971 50 000 0000" class="form-input-standard" :class="contactErrors.phone ? 'border-red-500 focus:border-red-500' : ''" />
+                    <p x-show="contactErrors.phone" class="text-3xs text-red-500 font-semibold mt-1" x-text="contactErrors.phone" style="display: none;"></p>
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-2xs font-bold text-navy-550 uppercase">Inquiry Type *</label>
+                  <select 
+                    x-model="contactForm.inquiryType"
+                    class="form-input-standard cursor-pointer py-0"
+                    :class="contactErrors.inquiryType ? 'border-red-500 focus:border-red-500' : ''"
+                  >
+                    <option value="" disabled class="text-navy-550">Select Enquiry Subject</option>
+                    <option value="general" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">General Enquiry</option>
+                    <option value="business" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">Business Enquiry</option>
+                    <option value="partnership" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">Partnership</option>
+                    <option value="enterprise" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">Enterprise Solutions</option>
+                    <option value="careers" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">Careers</option>
+                    <option value="support" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">Technical Support</option>
+                    <option value="other" class="bg-white dark:bg-navy-950 text-navy-900 dark:text-white">Other</option>
+                  </select>
+                  <p x-show="contactErrors.inquiryType" class="text-3xs text-red-500 font-semibold mt-1" x-text="contactErrors.inquiryType" style="display: none;"></p>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-2xs font-bold text-navy-550 uppercase">Message *</label>
+                  <textarea x-model="contactForm.message" rows={4} placeholder="How can we help your business?" class="form-input-standard h-auto py-2.5 resize-none" :class="contactErrors.message ? 'border-red-500 focus:border-red-500' : ''"></textarea>
+                  <p x-show="contactErrors.message" class="text-3xs text-red-500 font-semibold mt-1" x-text="contactErrors.message" style="display: none;"></p>
+                </div>
+
+                <button type="submit" class="btn-primary-standard btn-md w-full">Send Enquiry</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Contact Cards Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <h3 class="font-bold text-sm uppercase text-navy-500 tracking-wider">Contact Information</h3>
+            
+            <!-- Card 1: Location -->
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 shadow-sm flex items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
+              <div class="h-10 w-10 rounded-lg bg-brand-blue/10 dark:bg-brand-sky/10 flex items-center justify-center shrink-0">
+                <svg class="h-5 w-5 text-brand-blue dark:text-brand-sky" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-1">Location</h4>
+                <p class="text-sm font-semibold text-navy-900 dark:text-white leading-relaxed">
+                  Ajman Free Zone<br />United Arab Emirates
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 2: Phone -->
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 shadow-sm flex items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
+              <div class="h-10 w-10 rounded-lg bg-brand-blue/10 dark:bg-brand-sky/10 flex items-center justify-center shrink-0">
+                <svg class="h-5 w-5 text-brand-blue dark:text-brand-sky" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-1">Phone</h4>
+                <p class="text-sm font-semibold text-navy-900 dark:text-white leading-relaxed">
+                  <a href="tel:+971503062031" class="hover:text-brand-blue dark:hover:text-brand-sky transition-colors">
+                    +971 50 306 2031
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3: Email -->
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 shadow-sm flex items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
+              <div class="h-10 w-10 rounded-lg bg-brand-blue/10 dark:bg-brand-sky/10 flex items-center justify-center shrink-0">
+                <svg class="h-5 w-5 text-brand-blue dark:text-brand-sky" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-1">Email</h4>
+                <p class="text-sm font-semibold text-navy-900 dark:text-white leading-relaxed">
+                  <a href="mailto:info@jovianex.com" class="hover:text-brand-blue dark:hover:text-brand-sky transition-colors">
+                    info@jovianex.com
+                  </a>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== 2. ABOUT TAB ==================== -->
+    <div x-show="activeTab === 'about'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Corporate Profile</span>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white">About JovianeX Technologies</h1>
+      </div>
+
+      <section class="mb-24">
+        <h2 class="text-center text-xl font-bold text-navy-900 dark:text-white mb-12">Ecosystem Innovation Milestones</h2>
+        <div class="glass-card rounded-3xl p-8 border border-navy-200 dark:border-navy-800">
+          <div class="relative flex justify-between items-center max-w-xl mx-auto mb-12">
+            <div class="absolute left-0 right-0 h-0.5 bg-navy-200 dark:bg-navy-800"></div>
+            
+            <button @click="activeMilestone = 0" :class="activeMilestone === 0 ? 'bg-brand-blue border-brand-blue text-white' : 'bg-white text-navy-500 border-navy-200 dark:bg-navy-900'" class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-bold font-mono transition-all">2020</button>
+            <button @click="activeMilestone = 1" :class="activeMilestone === 1 ? 'bg-brand-blue border-brand-blue text-white' : 'bg-white text-navy-500 border-navy-200 dark:bg-navy-900'" class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-bold font-mono transition-all">2022</button>
+            <button @click="activeMilestone = 2" :class="activeMilestone === 2 ? 'bg-brand-blue border-brand-blue text-white' : 'bg-white text-navy-500 border-navy-200 dark:bg-navy-900'" class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-bold font-mono transition-all">2024</button>
+            <button @click="activeMilestone = 3" :class="activeMilestone === 3 ? 'bg-brand-blue border-brand-blue text-white' : 'bg-white text-navy-500 border-navy-200 dark:bg-navy-900'" class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-bold font-mono transition-all">2026</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-8 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-blue dark:text-brand-sky" x-text="'Milestone Year ' + (activeMilestone === 0 ? '2020' : activeMilestone === 1 ? '2022' : activeMilestone === 2 ? '2024' : '2026')"></span>
+              <h3 class="text-xl font-bold text-navy-900 dark:text-white" x-text="activeMilestone === 0 ? 'Foundation & Inception' : activeMilestone === 1 ? 'Logistics Mesh Rollout' : activeMilestone === 2 ? 'Unified Ecosystem Launch' : 'Sovereign Edge Computing'"></h3>
+              <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed" x-text="activeMilestone === 0 ? 'JovianeX was founded to solve fragmented enterprise databases, designing our relational master profile standard.' : activeMilestone === 1 ? 'Launched our AI-first logistics routing engine, connecting fleet capacity and regional shippers dynamically.' : activeMilestone === 2 ? 'Connected Food Delivery, CRM, and Talent Acquisition portals onto a singular secure data backplane.' : 'Began deploying local cloud nodes to support regional data residency compliance grids.'"></p>
+            </div>
+            <div class="md:col-span-4 bg-navy-100 dark:bg-navy-900 rounded-2xl p-6 text-center border border-navy-200 dark:border-navy-800">
+              <div class="text-2xl font-bold text-brand-blue dark:text-brand-sky font-mono" x-text="activeMilestone === 0 ? '1 Database Schema' : activeMilestone === 1 ? '100K+ Couriers' : activeMilestone === 2 ? '10M+ Daily API Hits' : '12+ Cloud Hubs'"></div>
+              <div class="text-xs text-navy-500 mt-1" x-text="activeMilestone === 0 ? 'Zero duplication' : activeMilestone === 1 ? '18% Freight savings' : activeMilestone === 2 ? 'Unified workflows' : 'ISO & SOC2 Certified'"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 3. ECOSYSTEM TAB ==================== -->
+    <div x-show="activeTab === 'ecosystem'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Our Digital Platforms</span>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white">Unified AI-First Ecosystem</h1>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800 space-y-4">
+          <h3 class="text-lg font-bold text-navy-900 dark:text-white">AI delivery</h3>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">Predictive culinary dispatch loops minimizing kitchen and courier idle latencies.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800 space-y-4">
+          <h3 class="text-lg font-bold text-navy-900 dark:text-white">AI Recruitment & Jobs</h3>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">Cognitive sourcing engines mapping candidate arrays to open enterprise developer slots.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-8 border border-navy-200 dark:border-navy-800 space-y-4">
+          <h3 class="text-lg font-bold text-navy-900 dark:text-white">AI Travel & Hospitality</h3>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">Autonomous planners automatically rescheduling flight connections during weather delays.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. SOLUTIONS TAB ==================== -->
+    <div x-show="activeTab === 'solutions'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Professional Services</span>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white">Enterprise Solutions</h1>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-8 rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800">
+          <h3 class="text-lg font-bold mb-4">API & Middleware Integration</h3>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">We establish secure high-speed pipelines connecting legacy databases to modern models.</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800">
+          <h3 class="text-lg font-bold mb-4">Zero-Trust Hybrid Clouds</h3>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">Designing resilient serverless clusters with hardware-layer encryption keys.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. CAREERS TAB ==================== -->
+    <div x-show="activeTab === 'careers'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Work With Us</span>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white">Careers at JovianeX</h1>
+      </div>
+      <div class="space-y-4">
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-xs font-bold text-brand-blue dark:text-brand-sky uppercase">Research & Development</span>
+            <h3 class="text-lg font-bold text-navy-900 dark:text-white mt-1">Senior AI Systems Architect</h3>
+            <p class="text-xs text-navy-500 mt-1">San Francisco, CA (Hybrid) &bull; Full-time</p>
+          </div>
+          <button @click="alert('Application logged for Senior AI Systems Architect.')" class="mt-4 sm:mt-0 px-4 py-2.5 rounded-xl bg-brand-blue text-white text-sm font-semibold hover:bg-blue-700 transition-all cursor-pointer">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6. PARTNERS TAB ==================== -->
+    <div x-show="activeTab === 'partners'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Collaborative Scale</span>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white">Become a Partner</h1>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <h2 class="text-2xl font-bold">Alliance Framework</h2>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">Connect your business nodes directly to the JovianeX API network mesh.</p>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-2xl p-8">
+            <template x-if="partnerSubmitted">
+              <div class="text-center py-8">
+                <h3 class="text-lg font-bold text-brand-blue dark:text-brand-sky">Alliance Request Logged</h3>
+                <p class="text-sm text-navy-500 mt-2">Our alliances lead will contact you shortly.</p>
+              </div>
+            </template>
+            <form x-show="!partnerSubmitted" @submit.prevent="partnerSubmitted = true" class="space-y-4">
+              <div>
+                <label class="text-xs font-bold uppercase text-navy-500 block mb-1">Company Name</label>
+                <input type="text" required x-model="partnerForm.company" class="w-full rounded-xl border border-navy-200 dark:border-navy-800 bg-navy-50/50 dark:bg-navy-900/50 px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-blue" placeholder="Acme Inc.">
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase text-navy-500 block mb-1">Corporate Email</label>
+                <input type="email" required x-model="partnerForm.email" class="w-full rounded-xl border border-navy-200 dark:border-navy-800 bg-navy-50/50 dark:bg-navy-900/50 px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-blue" placeholder="partner@acme.com">
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-blue text-white text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer">Submit Alliance Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 7. INVESTORS TAB ==================== -->
+    <div x-show="activeTab === 'investors'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-sky">Investor Desk</span>
+        <h1 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-navy-900 dark:text-white">Growth & Governance</h1>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold">Auditing & Compliance</h2>
+          <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">Our quarterly ledger files are audited by global tier-1 groups. We keep complete reports detailing our platform transaction volumes.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-navy-900 dark:text-white">Download Filings</h3>
+          <button @click="alert('Downloading report...')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-850 hover:border-brand-blue text-sm cursor-pointer">
+            <span>2025 Annual Corporate Report</span>
+            <span class="text-xs text-navy-400">PDF &bull; 4.2 MB</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 8. MEMBERSHIP TAB ==================== -->
+    <div x-show="activeTab === 'membership'" style="display: none;" class="py-20 px-6 max-w-7xl mx-auto">
+      <!-- Ambient background decoration -->
+      <div class="relative isolate overflow-hidden">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-4xl mx-auto mb-20 space-y-6">
+          <span class="inline-flex items-center gap-x-2 rounded-full px-3.5 py-1 text-xs font-semibold leading-6 text-brand-blue dark:text-brand-sky bg-brand-blue/5 border border-brand-blue/10 dark:bg-brand-sky/5 dark:border-brand-sky/10">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            Limited Early Registration
+          </span>
+          <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-navy-900 dark:text-white">
+            Become a Founding Member
+          </h1>
+          <p class="text-base sm:text-lg text-navy-600 dark:text-navy-400 leading-relaxed max-w-2xl mx-auto">
+            Join the first generation of JovianeX Technologies members and be part of building an AI-powered digital ecosystem from the beginning.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <button @click="$nextTick(() => { document.getElementById('roadmap-section').scrollIntoView({ behavior: 'smooth' }) })" class="inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-700 hover:shadow-lg transition-all w-full sm:w-auto cursor-pointer">
+              Become a Founding Member
+            </button>
+            <button @click="activeTab = 'home'; $nextTick(() => { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) })" class="inline-flex items-center justify-center rounded-xl bg-white dark:bg-navy-900 px-6 py-3.5 text-sm font-semibold text-navy-900 dark:text-white border border-navy-200 dark:border-navy-800 hover:bg-navy-50 dark:hover:bg-navy-800 transition-all w-full sm:w-auto cursor-pointer">
+              Business Enquiry
+            </button>
+          </div>
+        </div>
+
+        <!-- Why Become a Founding Member -->
+        <div class="mb-24">
+          <div class="text-center mb-16">
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white">Why Join Early?</h2>
+            <p class="text-xs sm:text-sm text-navy-500 mt-2">Discover the long-term enterprise value of our foundation program.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/50 border border-navy-200 dark:border-navy-800 shadow-sm">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Founding Member Recognition</h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">Permanent inclusion on our digital founding members wall and special account insignia badge across all JovianeX platforms.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/50 border border-navy-200 dark:border-navy-800 shadow-sm">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">3-Year Membership</h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">Full premium access for 36 months across our primary AI solutions, completely bypassing standard annual pricing models.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/50 border border-navy-200 dark:border-navy-800 shadow-sm">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Priority Feature Access</h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">Gain beta access to newly built modules and shape product roadmaps by participating in direct feedback loops with developers.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/50 border border-navy-200 dark:border-navy-800 shadow-sm">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Exclusive Founder Rewards</h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">Automatic entry into milestone founder giveaways, drawing from our dedicated 2% subscription revenue reward pools.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/50 border border-navy-200 dark:border-navy-800 shadow-sm">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Early Platform Access</h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">Instant sandbox credentials for upcoming services including AI Jobs, AI delivery, and AI CRM modules.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-navy-900/50 border border-navy-200 dark:border-navy-800 shadow-sm">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-2">Long-Term Value</h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">Grandfathered renewal pricing options for life, ensuring your corporate subscription never increases to standard pricing tiers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Roadmap -->
+        <div id="roadmap-section" class="mb-24 scroll-mt-24">
+          <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white">Membership Roadmap</h2>
+            <p class="text-xs sm:text-sm text-navy-500 mt-2">Phased entry tiers based on early community adoption.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-12">
+            <!-- Phase 1 -->
+            <div class="rounded-3xl p-8 border relative flex flex-col justify-between transition-all bg-navy-900 text-white border-brand-blue shadow-xl">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-2xs font-bold uppercase tracking-wider text-brand-sky">Phase 1</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-3xs font-semibold bg-brand-blue text-white">Best Value</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">First 1,000 Members</h3>
+                <div class="my-6">
+                  <span class="text-4xl font-extrabold">AED 49</span>
+                  <span class="text-xs ml-1 text-navy-300">/ one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                  <li class="flex items-center gap-2 text-xs">
+                    <svg class="h-4 w-4 text-brand-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>3-Year Membership</span>
+                  </li>
+                  <li class="flex items-center gap-2 text-xs">
+                    <svg class="h-4 w-4 text-brand-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>AED 1,500 Value</span>
+                  </li>
+                </ul>
+              </div>
+              <button @click="alert('Registration system is currently being set up. Please check back shortly!')" class="w-full py-3 rounded-xl bg-brand-blue text-white text-xs font-bold hover:bg-blue-600 transition-colors cursor-pointer">Secure Phase 1 Allocation</button>
+            </div>
+            <!-- Phase 2 -->
+            <div class="rounded-3xl p-8 border relative flex flex-col justify-between transition-all bg-white dark:bg-navy-900 border-navy-200 dark:border-navy-800 text-navy-900 dark:text-white">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-2xs font-bold uppercase tracking-wider text-navy-505">Phase 2</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-3xs font-semibold bg-navy-50 dark:bg-navy-800 text-navy-600 dark:text-navy-350">Strategic Phase</span>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 dark:text-white">Next 4,000 Members</h3>
+                <div class="my-6">
+                  <span class="text-4xl font-extrabold">AED 99</span>
+                  <span class="text-xs ml-1 text-navy-500">/ one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                  <li class="flex items-center gap-2 text-xs">
+                    <svg class="h-4 w-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>3-Year Membership</span>
+                  </li>
+                  <li class="flex items-center gap-2 text-xs">
+                    <svg class="h-4 w-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>AED 1,500 Value</span>
+                  </li>
+                </ul>
+              </div>
+              <button disabled class="w-full py-3 rounded-xl bg-navy-50 dark:bg-navy-800 text-navy-450 dark:text-navy-400 text-xs font-bold opacity-60 cursor-not-allowed">Locked (Coming Soon)</button>
+            </div>
+            <!-- Phase 3 -->
+            <div class="rounded-3xl p-8 border relative flex flex-col justify-between transition-all bg-white dark:bg-navy-900 border-navy-200 dark:border-navy-800 text-navy-900 dark:text-white">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-2xs font-bold uppercase tracking-wider text-navy-505">Phase 3</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-3xs font-semibold bg-navy-50 dark:bg-navy-800 text-navy-600 dark:text-navy-350">Final Phase</span>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 dark:text-white">Next 5,000 Members</h3>
+                <div class="my-6">
+                  <span class="text-4xl font-extrabold">AED 199</span>
+                  <span class="text-xs ml-1 text-navy-500">/ one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                  <li class="flex items-center gap-2 text-xs">
+                    <svg class="h-4 w-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>3-Year Membership</span>
+                  </li>
+                  <li class="flex items-center gap-2 text-xs">
+                    <svg class="h-4 w-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>AED 1,500 Value</span>
+                  </li>
+                </ul>
+              </div>
+              <button disabled class="w-full py-3 rounded-xl bg-navy-50 dark:bg-navy-800 text-navy-450 dark:text-navy-400 text-xs font-bold opacity-60 cursor-not-allowed">Locked (Coming Soon)</button>
+            </div>
+          </div>
+
+          <!-- Alert box -->
+          <div class="rounded-3xl p-6 bg-brand-blue/5 border border-brand-blue/10 dark:bg-brand-sky/5 dark:border-brand-sky/10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl">
+              <h3 class="text-sm font-bold text-navy-900 dark:text-white flex items-center gap-2">
+                <svg class="h-4 w-4 text-brand-blue dark:text-brand-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                After 10,000 Founding Members
+              </h3>
+              <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">
+                Founding Membership will permanently close after the first 10,000 members. All subsequent registrations will transition to regular commercial schedules.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center shrink-0 w-full md:w-auto text-navy-900 dark:text-white">
+              <div class="p-3 bg-white dark:bg-navy-900/60 rounded-xl border border-navy-200 dark:border-navy-800">
+                <p class="text-3xs text-navy-550 font-semibold uppercase">Launch Offer</p>
+                <p class="text-xs font-bold">AED 249</p>
+              </div>
+              <div class="p-3 bg-white dark:bg-navy-900/60 rounded-xl border border-navy-200 dark:border-navy-800">
+                <p class="text-3xs text-navy-550 font-semibold uppercase">Growth Offer</p>
+                <p class="text-xs font-bold">AED 299</p>
+              </div>
+              <div class="p-3 bg-white dark:bg-navy-900/60 rounded-xl border border-navy-200 dark:border-navy-800">
+                <p class="text-3xs text-navy-550 font-semibold uppercase">Growth Phase</p>
+                <p class="text-xs font-bold">AED 399</p>
+              </div>
+              <div class="p-3 bg-white dark:bg-navy-900/60 rounded-xl border border-navy-200 dark:border-navy-800">
+                <p class="text-3xs text-navy-550 font-semibold uppercase">Standard Pricing</p>
+                <p class="text-xs font-bold">AED 499/yr</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Referral & Giveaway -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+          <div class="p-8 rounded-3xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white">Referral Program</h3>
+            <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">
+              Every Founding Member receives a unique referral code inside their console panel. Each member can refer a maximum of <strong class="text-brand-blue dark:text-brand-sky">10 paid members</strong>. Referral rewards, tracking validations, and payouts are governed by the Company's Referral Policy.
+            </p>
+          </div>
+          <div class="p-8 rounded-3xl bg-white dark:bg-navy-900 border border-navy-200 dark:border-navy-800 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white">Founder Giveaway</h3>
+            <p class="text-2xs sm:text-xs text-navy-550 leading-relaxed">
+              At major membership milestones, <strong class="text-brand-blue dark:text-brand-sky">2% of subscription revenue</strong> will be allocated to the Founder Rewards Pool. Rewards may include Cash Rewards, Laptops, Smartphones, Travel Vouchers, and restaurant benefits.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div x-data="{ faqOpen: null }" class="max-w-3xl mx-auto mb-24">
+          <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white">Frequently Asked Questions</h2>
+          </div>
+          <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div class="rounded-2xl border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900/60 overflow-hidden">
+              <button @click="faqOpen = (faqOpen === 0 ? null : 0)" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none cursor-pointer">
+                <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">Who can become a Founding Member?</span>
+                <svg class="h-4 w-4 text-navy-450 transition-transform" :class="faqOpen === 0 ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div x-show="faqOpen === 0" class="border-t border-navy-100 dark:border-navy-850 px-6 py-4 text-2xs sm:text-xs text-navy-550 leading-relaxed">
+                Founding membership is open to individuals, startup founders, freelancers, and enterprise professionals who wish to join our ecosystem early. It is designed for those looking for long-term platform utility and exclusive priority access.
+              </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="rounded-2xl border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900/60 overflow-hidden">
+              <button @click="faqOpen = (faqOpen === 1 ? null : 1)" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none cursor-pointer">
+                <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">How long is the membership valid?</span>
+                <svg class="h-4 w-4 text-navy-450 transition-transform" :class="faqOpen === 1 ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div x-show="faqOpen === 1" class="border-t border-navy-100 dark:border-navy-850 px-6 py-4 text-2xs sm:text-xs text-navy-550 leading-relaxed">
+                Your membership is valid for exactly 3 years (36 months) from the activation date, covering premium features across the entire JovianeX suite of platforms as they are launched.
+              </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="rounded-2xl border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900/60 overflow-hidden">
+              <button @click="faqOpen = (faqOpen === 2 ? null : 2)" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none cursor-pointer">
+                <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">What happens after 10,000 members?</span>
+                <svg class="h-4 w-4 text-navy-450 transition-transform" :class="faqOpen === 2 ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div x-show="faqOpen === 2" class="border-t border-navy-100 dark:border-navy-850 px-6 py-4 text-2xs sm:text-xs text-navy-550 leading-relaxed">
+                Once we reach the limit of 10,000 members, the Founding Membership program closes permanently. All future accounts will be subject to our standard launch and growth subscription tiers starting from AED 499 per year.
+              </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="rounded-2xl border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900/60 overflow-hidden">
+              <button @click="faqOpen = (faqOpen === 3 ? null : 3)" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none cursor-pointer">
+                <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">How does the referral program work?</span>
+                <svg class="h-4 w-4 text-navy-450 transition-transform" :class="faqOpen === 3 ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div x-show="faqOpen === 3" class="border-t border-navy-100 dark:border-navy-850 px-6 py-4 text-2xs sm:text-xs text-navy-550 leading-relaxed">
+                Upon joining, you will receive a unique referral link. You can refer up to 10 paid members. Referral rewards, tracking metrics, and milestone benefits are governed according to our official Corporate Referral Policy.
+              </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="rounded-2xl border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900/60 overflow-hidden">
+              <button @click="faqOpen = (faqOpen === 4 ? null : 4)" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none cursor-pointer">
+                <span class="text-xs sm:text-sm font-bold text-navy-900 dark:text-white">How are giveaway winners selected?</span>
+                <svg class="h-4 w-4 text-navy-450 transition-transform" :class="faqOpen === 4 ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div x-show="faqOpen === 4" class="border-t border-navy-100 dark:border-navy-850 px-6 py-4 text-2xs sm:text-xs text-navy-550 leading-relaxed">
+                Giveaway events are scheduled at key membership milestones. The Founder Rewards Pool represents 2% of total subscription revenue, distributed transparently among verified founding members via randomized digital draws.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="max-w-4xl mx-auto text-center py-16 px-8 rounded-3xl bg-navy-900 text-white shadow-xl relative overflow-hidden">
+          <div class="relative space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Become a Founding Member Today</h2>
+            <p class="text-xs sm:text-sm text-navy-300 max-w-lg mx-auto">Secure your Phase 1 access now. Once the allocation threshold is reached, pricing transitions automatically.</p>
+            <button @click="alert('Registration system is currently being set up. Please check back shortly!')" class="group inline-flex items-center justify-center rounded-xl bg-brand-blue px-8 py-4 text-sm font-semibold text-white hover:bg-blue-600 hover:shadow-lg transition-all cursor-pointer">
+              Join Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-navy-950 border-t border-navy-100 dark:border-navy-900 transition-colors duration-300">
+    <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between text-xs text-navy-500">
+        <div class="flex items-center space-x-3 mb-4 md:mb-0 group select-none">
+          <!-- Brand Symbol -->
+          <img src="public/images/logo.webp" alt="JovianeX Technologies" class="h-7.5 w-7.5 shrink-0 rounded-lg object-contain transition-all duration-300 transform group-hover:scale-103 group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.25)]">
+          <span class="font-sans font-bold text-navy-900 dark:text-white transition-colors duration-300">
+            JovianeX<span class="text-transparent bg-clip-text bg-linear-to-r from-brand-blue via-blue-500 to-orange-500 font-light ml-1 group-hover:brightness-110 transition-all duration-300">Technologies</span>
+          </span>
+        </div>
+        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+          <button @click.prevent="legalModal = 'privacy'" class="hover:underline hover:text-brand-blue cursor-pointer">Privacy Policy</button>
+          <button @click.prevent="legalModal = 'terms'" class="hover:underline hover:text-brand-blue cursor-pointer">Terms of Service</button>
+          <button @click.prevent="legalModal = 'cookies'" class="hover:underline hover:text-brand-blue cursor-pointer">Cookie Policy</button>
+          <button @click.prevent="legalModal = 'security'" class="hover:underline hover:text-brand-blue cursor-pointer">Security Compliance</button>
+        </div>
+        <div>
+          &copy; 2026 JovianeX Technologies. All rights reserved. &bull; ISO 27001 Certified.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal Overlay -->
+  <div x-show="legalModal !== null" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md" style="display: none;">
+    <div @click.away="legalModal = null" class="glass-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto border border-navy-200 dark:border-navy-800 bg-white dark:bg-navy-900 text-navy-900 dark:text-navy-100">
+      <div class="flex items-center justify-between border-b border-navy-200 dark:border-navy-850 pb-4 mb-6">
+        <h3 class="text-xl font-bold tracking-tight text-navy-900 dark:text-white" x-text="legalModal === 'privacy' ? 'Privacy Policy' : legalModal === 'terms' ? 'Terms of Service' : legalModal === 'cookies' ? 'Cookie Policy' : 'Security Compliance'"></h3>
+        <button @click="legalModal = null" class="rounded-lg p-1.5 hover:bg-navy-100 dark:hover:bg-navy-800 text-navy-450 hover:text-navy-900 dark:hover:text-white font-mono text-lg cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <!-- Privacy Content -->
+      <div x-show="legalModal === 'privacy'" class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 space-y-4 leading-relaxed">
+        <p><strong>Last Updated: July 2026</strong></p>
+        <p>At JovianeX Technologies, we prioritize the protection and confidentiality of user data. This policy describes how we collect, store, and process databases inside our unified client networks.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">1. Information Collection</h4>
+        <p>We process standard telemetry data, authentication credentials, and corporate profiles only to secure connection nodes and dispatch logistic resources.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">2. Data Sovereignty</h4>
+        <p>Tenant assets are isolated inside dedicated VPC clusters. Personal identifiers are never leaked across platform backplanes.</p>
+      </div>
+
+      <!-- Terms Content -->
+      <div x-show="legalModal === 'terms'" class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 space-y-4 leading-relaxed">
+        <p><strong>Last Updated: July 2026</strong></p>
+        <p>Welcome to JovianeX Technologies. By accessing our platform networks or using our API endpoints, you agree to comply with these Terms of Service.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">1. License & Usage Limits</h4>
+        <p>All enterprise frameworks, Go/Rust microservice codes, and neural mesh illustrations are copyrighted by JovianeX Technologies. Reverse engineering is prohibited.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">2. SLA Guarantees</h4>
+        <p>We guarantee 99.99% uptime for core integration endpoints. Interruptions due to scheduled edge node refactoring are excluded.</p>
+      </div>
+
+      <!-- Cookies Content -->
+      <div x-show="legalModal === 'cookies'" class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 space-y-4 leading-relaxed">
+        <p><strong>Last Updated: July 2026</strong></p>
+        <p>Our website utilizes local storage tokens and cookies to manage dark/light modes and maintain session credentials.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">1. Preference Cookies</h4>
+        <p>Maintains your light/dark theme switch preferences across tabs so page contents render without layout flashes.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">2. Analytical Telemetry</h4>
+        <p>Monitors client IP parameters to geolocate active nodes, automatically routing inquiries to the nearest regional headquarters.</p>
+      </div>
+
+      <!-- Security Content -->
+      <div x-show="legalModal === 'security'" class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 space-y-4 leading-relaxed">
+        <p><strong>Last Updated: July 2026</strong></p>
+        <p>JovianeX Technologies is committed to maintaining top-tier enterprise compliance parameters across all client VPC nodes.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">1. Encryption Policies</h4>
+        <p>All data is encrypted in transit using TLS 1.3 and at rest inside AES-256 cloud parameters.</p>
+        <h4 class="font-bold text-navy-900 dark:text-white">2. Compliance Certificates</h4>
+        <p>Our platform code undergoes annual independent audits to secure ISO/IEC 27001 data governance alignments and SOC2 compliance validation.</p>
+      </div>
+
+      <div class="mt-8 border-t border-navy-200 dark:border-navy-850 pt-4 flex justify-end">
+        <button @click="legalModal = null" class="px-5 py-2 rounded-xl bg-brand-blue text-white text-xs font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
