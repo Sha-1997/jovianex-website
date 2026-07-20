@@ -336,32 +336,32 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
- <div
-  className={`
-  fixed
-  inset-x-0
-  top-20
-  h-[calc(100vh-5rem)]
-  z-[60]
-  overflow-y-auto
-  px-6
-  py-6
-  lg:hidden
-  bg-white/90
-  dark:bg-navy-950/90
-  backdrop-blur-xl
-  transition-all
-  duration-200
+      <div
+        className={`
+        fixed
+        inset-x-0
+        top-20
+        h-[calc(100vh-5rem)]
+        z-50
+        overflow-y-auto
+        px-6
+        py-6
+        lg:hidden
+        bg-white/90
+        dark:bg-navy-950/90
+        backdrop-blur-xl
+        transition-all
+        duration-200
 
-  ${
-    mobileMenuOpen
-    ?
-    "opacity-100 translate-y-0"
-    :
-    "opacity-0 -translate-y-5 pointer-events-none"
-  }
-  `}
->
+        ${
+          mobileMenuOpen
+          ?
+          "opacity-100 translate-y-0"
+          :
+          "opacity-0 -translate-y-5 pointer-events-none"
+        }
+        `}
+      >
         <div className="space-y-6">
           {navLinks.map((link) => {
             const Icon = link.icon;
