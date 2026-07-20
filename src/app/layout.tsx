@@ -84,6 +84,7 @@ export const metadata: Metadata = {
 
     images: [
       "/images/og-image.webp",
+      
     ],
   },
 
