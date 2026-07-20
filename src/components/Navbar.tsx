@@ -21,6 +21,7 @@ import {
 
 import Logo from "@/components/Logo";
 
+
 const navLinks = [
   { title: "Home", path: "/#home", icon: House },
   { title: "About", path: "/#about", icon: CircleUserRound },
@@ -30,14 +31,18 @@ const navLinks = [
   { title: "Contact", path: "/#contact", icon: Mail },
 ];
 
+
 export default function Navbar() {
+
   const { theme, toggleTheme } = useTheme();
 
   const pathname = usePathname();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] =
+    useState("home");
+
 
   /*
     Close menu after route change
@@ -46,39 +51,59 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+
   /*
     Prevent body scroll + prevent CLS
   */
   useEffect(() => {
+
     if (mobileMenuOpen) {
+
       const scrollbarWidth =
-        window.innerWidth - document.documentElement.clientWidth;
+        window.innerWidth -
+        document.documentElement.clientWidth;
+
 
       document.body.style.overflow = "hidden";
 
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      document.body.style.paddingRight =
+        `${scrollbarWidth}px`;
+
     } else {
+
       document.body.style.overflow = "";
 
       document.body.style.paddingRight = "";
+
     }
 
+
     return () => {
+
       document.body.style.overflow = "";
 
       document.body.style.paddingRight = "";
+
     };
+
   }, [mobileMenuOpen]);
+
+
 
   /*
     Scroll spy
   */
   useEffect(() => {
+
+
     if (pathname !== "/") {
+
       setActiveSection("");
 
       return;
+
     }
+
 
     const sectionIds = [
       "home",
@@ -89,84 +114,187 @@ export default function Navbar() {
       "contact",
     ];
 
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-40% 0px -50% 0px",
-        threshold: 0,
-      },
+    const elements =
+      sectionIds
+        .map((id) =>
+          document.getElementById(id)
+        )
+        .filter(Boolean) as HTMLElement[];
+
+
+
+    const observer =
+      new IntersectionObserver(
+        (entries) => {
+
+          entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+              setActiveSection(
+                entry.target.id
+              );
+
+            }
+
+          });
+
+        },
+        {
+          rootMargin:
+            "-40% 0px -50% 0px",
+          threshold: 0,
+        }
+      );
+
+
+
+    elements.forEach((element) =>
+      observer.observe(element)
     );
 
-    elements.forEach((element) => observer.observe(element));
+
 
     const handleScroll = () => {
+
       if (window.scrollY < 100) {
+
         setActiveSection("home");
+
       }
+
     };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+
+    window.addEventListener(
+      "scroll",
+      handleScroll,
+      {
+        passive:true,
+      }
+    );
+
+
 
     return () => {
+
       observer.disconnect();
 
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
+
     };
+
+
   }, [pathname]);
 
-  const isLinkActive = (linkPath: string) => {
-    const [path, hash] = linkPath.split("#");
 
-    if (pathname === "/" && hash) {
+
+
+
+  const isLinkActive = (
+    linkPath:string
+  ) => {
+
+    const [
+      path,
+      hash
+    ] = linkPath.split("#");
+
+
+
+    if (
+      pathname === "/" &&
+      hash
+    ) {
+
       return activeSection === hash;
+
     }
 
-    if (pathname !== "/" && pathname === path) {
+
+
+    if (
+      pathname !== "/" &&
+      pathname === path
+    ) {
+
       return true;
+
     }
+
 
     return false;
+
   };
+
+
+
+
 
   const handleSectionNavigation = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    path: string,
+    e:React.MouseEvent<HTMLAnchorElement>,
+    path:string
   ) => {
-    const sectionId = path.split("#")[1];
 
-    if (!sectionId) return;
 
-    if (pathname === "/") {
+    const sectionId =
+      path.split("#")[1];
+
+
+    if(!sectionId)
+      return;
+
+
+
+    if(pathname === "/") {
+
+
       e.preventDefault();
 
-      const section = document.getElementById(sectionId);
 
-      if (section) {
+
+      const section =
+        document.getElementById(
+          sectionId
+        );
+
+
+
+      if(section){
+
         section.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
+          behavior:"smooth",
+          block:"start",
         });
 
-        window.history.replaceState(null, "", `/#${sectionId}`);
 
-        setActiveSection(sectionId);
+
+        window.history.replaceState(
+          null,
+          "",
+          `/#${sectionId}`
+        );
+
+
+        setActiveSection(
+          sectionId
+        );
+
       }
+
     }
+
   };
 
+
+
+
   return (
+
     <header
       className="
       sticky 
@@ -176,6 +304,7 @@ export default function Navbar() {
       glass-nav
       "
     >
+
       <div
         className="
         mx-auto 
@@ -184,6 +313,7 @@ export default function Navbar() {
         lg:px-8
         "
       >
+
         <div
           className="
           flex 
@@ -192,10 +322,17 @@ export default function Navbar() {
           justify-between
           "
         >
+
+
           {/* Logo */}
 
           <div className="flex lg:flex-1">
-            <Link href="/" className="flex items-center">
+
+            <Link
+              href="/"
+              className="flex items-center"
+            >
+
               <Logo
                 className="
                 h-8.5 
@@ -207,8 +344,14 @@ export default function Navbar() {
                 "
                 showText
               />
+
             </Link>
+
           </div>
+
+
+
+
 
           {/* Desktop Nav */}
 
@@ -219,15 +362,28 @@ export default function Navbar() {
             lg:gap-x-8
             "
           >
-            {navLinks.map((link) => {
-              const active = isLinkActive(link.path);
 
-              return (
-                <Link
-                  key={link.title}
-                  href={link.path}
-                  onClick={(e) => handleSectionNavigation(e, link.path)}
-                  className={`
+            {
+              navLinks.map((link)=>{
+
+                const active =
+                  isLinkActive(
+                    link.path
+                  );
+
+
+                return (
+
+                  <Link
+                    key={link.title}
+                    href={link.path}
+                    onClick={(e)=>
+                      handleSectionNavigation(
+                        e,
+                        link.path
+                      )
+                    }
+                    className={`
                     py-3
                     text-sm
                     font-semibold
@@ -235,16 +391,29 @@ export default function Navbar() {
 
                     ${
                       active
-                        ? "text-brand-blue dark:text-brand-sky"
-                        : "text-navy-800 dark:text-navy-200 hover:text-brand-blue"
+                      ?
+                      "text-brand-blue dark:text-brand-sky"
+                      :
+                      "text-navy-800 dark:text-navy-200 hover:text-brand-blue"
                     }
                     `}
-                >
-                  {link.title}
-                </Link>
-              );
-            })}
+                  >
+
+                    {link.title}
+
+                  </Link>
+
+                );
+
+              })
+            }
+
           </nav>
+
+
+
+
+
 
           {/* Desktop Actions */}
 
@@ -258,6 +427,7 @@ export default function Navbar() {
             lg:gap-x-6
             "
           >
+
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
@@ -269,23 +439,36 @@ export default function Navbar() {
               dark:hover:bg-navy-800
               "
             >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
+
+              {
+                theme==="dark"
+                ?
+                <Sun className="h-5 w-5"/>
+                :
+                <Moon className="h-5 w-5"/>
+              }
+
             </button>
+
+
 
             <Link
               href="/#contact"
-              onClick={(e) => handleSectionNavigation(e, "/#contact")}
+              onClick={(e)=>
+                handleSectionNavigation(
+                  e,
+                  "/#contact"
+                )
+              }
               className="
               btn-primary-standard 
               btn-md
               group
               "
             >
+
               Business Enquiry
+
               <ArrowRight
                 className="
                 ml-2 
@@ -295,8 +478,16 @@ export default function Navbar() {
                 group-hover:translate-x-1
                 "
               />
+
             </Link>
+
+
           </div>
+
+
+
+
+
 
           {/* Mobile Buttons */}
 
@@ -308,47 +499,73 @@ export default function Navbar() {
             lg:hidden
             "
           >
+
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
               className="rounded-full p-2"
             >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
+
+              {
+                theme==="dark"
+                ?
+                <Sun className="h-5 w-5"/>
+                :
+                <Moon className="h-5 w-5"/>
+              }
+
             </button>
 
+
+
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={()=>
+                setMobileMenuOpen(
+                  !mobileMenuOpen
+                )
+              }
               aria-label="Toggle menu"
               className="rounded-lg p-2"
             >
-              {mobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
+
+              {
+                mobileMenuOpen
+                ?
+                <X className="h-6 w-6"/>
+                :
+                <Menu className="h-6 w-6"/>
+              }
+
             </button>
+
+
           </div>
+
+
         </div>
+
       </div>
 
+
+
+
+
+
       {/* Mobile Menu */}
+
       <div
         className={`
         fixed
         inset-x-0
         top-20
-        h-[calc(100vh-5rem)]
-        z-50
+        bottom-0
+        z-40
         overflow-y-auto
         px-6
         py-6
         lg:hidden
-        bg-white/90
-        dark:bg-navy-950/90
+        bg-white/80
+        dark:bg-navy-950/80
         backdrop-blur-xl
         transition-all
         duration-200
@@ -360,22 +577,36 @@ export default function Navbar() {
           :
           "opacity-0 -translate-y-5 pointer-events-none"
         }
+
         `}
       >
+
         <div className="space-y-6">
-          {navLinks.map((link) => {
-            const Icon = link.icon;
 
-            return (
-              <Link
-                key={link.title}
-                href={link.path}
-                onClick={(e) => {
-                  handleSectionNavigation(e, link.path);
 
-                  setMobileMenuOpen(false);
-                }}
-                className="
+          {
+            navLinks.map((link)=>{
+
+              const Icon =
+                link.icon;
+
+
+              return (
+
+                <Link
+                  key={link.title}
+                  href={link.path}
+                  onClick={(e)=>{
+
+                    handleSectionNavigation(
+                      e,
+                      link.path
+                    );
+
+                    setMobileMenuOpen(false);
+
+                  }}
+                  className="
                   flex
                   items-center
                   gap-3
@@ -383,20 +614,33 @@ export default function Navbar() {
                   text-lg
                   font-semibold
                   "
-              >
-                <Icon
-                  className="
+                >
+
+                  <Icon
+                    className="
                     h-5
                     w-5
                     "
-                />
+                  />
 
-                {link.title}
-              </Link>
-            );
-          })}
+                  {link.title}
+
+                </Link>
+
+              );
+
+            })
+          }
+
+
         </div>
+
+
       </div>
+
+
     </header>
+
   );
+
 }
